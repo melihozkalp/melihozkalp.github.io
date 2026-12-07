@@ -13,300 +13,363 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1116">
 <link rel="canonical" href="https://melihozkalp.github.io/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230E1116'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%233FB950' font-family='Arial' font-weight='700'>MÖ</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230E1116'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia' font-style='italic'>m</text><circle cx='76' cy='30' r='7' fill='%232EA043'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#0E1116; --ink:#1F2328; --muted:#59636E; --teal:#1A7F37; --sky:#8C959F; --amber:#3FB950; --red:#0E1116; --bg:#F6F8FA; --line:#D0D7DE; }
+  :root {
+    --ink:#0E1116; --text:#2B2F36; --muted:#6B7078; --faint:#9AA0A6;
+    --line:#E6E6E3; --paper:#FFFFFF; --soft:#F6F6F3;
+    --green:#1A7F37; --green2:#2EA043;
+    --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans:Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif; color:var(--ink); line-height:1.6; background:#fff; }
-  a { color:inherit; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { font-family:var(--sans); font-size:17px; line-height:1.65; color:var(--text); background:var(--paper); -webkit-font-smoothing:antialiased; }
   img { max-width:100%; display:block; }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
-
-  /* language toggle */
+  a { color:inherit; }
+  ::selection { background:#DAFBE1; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 28px; }
   html[data-lang="en"] .tr, html[data-lang="tr"] .en { display:none !important; }
 
+  /* type */
+  .label { font-family:var(--mono); font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .label .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--green2); margin-right:8px; vertical-align:1px; }
+  h1, h2, h3.serif { font-family:var(--serif); font-weight:400; color:var(--ink); letter-spacing:-.01em; }
+  h1 { font-size:clamp(2.9rem, 7.2vw, 6rem); line-height:.98; }
+  h1 em, h2 em { font-style:italic; color:var(--green); }
+  h2 { font-size:clamp(2.1rem, 4.4vw, 3.4rem); line-height:1.04; }
+  .lede { font-size:1.18rem; color:var(--text); max-width:620px; }
+  .muted { color:var(--muted); }
+
   /* nav */
-  nav { position:sticky; top:0; z-index:10; background:rgba(14,17,22,.96); backdrop-filter:blur(6px); color:#fff; }
-  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:58px; }
-  nav .brand { font-weight:700; letter-spacing:.02em; text-decoration:none; }
-  nav .brand b { color:var(--amber); }
-  nav .links { display:flex; gap:22px; align-items:center; font-size:.92rem; }
-  nav .links a { text-decoration:none; opacity:.85; }
-  nav .links a:hover { opacity:1; }
-  .lang { border:1px solid rgba(255,255,255,.4); background:none; color:#fff; border-radius:20px; padding:4px 12px; font:inherit; font-size:.85rem; font-weight:600; cursor:pointer; }
-  @media (max-width:760px) { nav .links a { display:none; } }
+  nav { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.86); backdrop-filter:saturate(1.4) blur(10px); -webkit-backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid transparent; transition:border-color .2s; }
+  nav.scrolled { border-bottom-color:var(--line); }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand { font-family:var(--serif); font-size:1.45rem; text-decoration:none; color:var(--ink); }
+  .brand i { color:var(--green); }
+  .links { display:flex; align-items:center; gap:28px; font-size:.92rem; }
+  .links a { text-decoration:none; color:var(--muted); transition:color .15s; }
+  .links a:hover { color:var(--ink); }
+  .lang { font-family:var(--mono); font-size:.75rem; font-weight:500; border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:999px; padding:6px 12px; cursor:pointer; transition:border-color .15s; }
+  .lang:hover { border-color:var(--ink); }
+  @media (max-width:760px) { .links a { display:none; } }
+  @media (max-width:600px) { h1 br { display:none; } }
 
   /* hero */
-  header { background:var(--navy); color:#fff; padding:64px 0 72px; overflow:hidden; }
-  header .wrap { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; }
-  .who { display:flex; gap:18px; align-items:center; }
-  .who img { width:84px; height:84px; border-radius:50%; object-fit:cover; border:3px solid rgba(255,255,255,.85); }
-  .eyebrow { font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; font-weight:700; color:#3FB950; }
-  h1 { font-size:clamp(2.3rem,5vw,3.5rem); line-height:1.05; margin-top:4px; }
-  .role { color:#C9D1D9; font-size:1.12rem; margin-top:18px; }
-  .pitch { color:#E6EDF3; margin-top:14px; max-width:560px; }
-  .pitch b { color:var(--amber); font-weight:600; }
-  .chips { margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; }
-  .chip { font-size:.8rem; font-weight:600; padding:4px 12px; border-radius:20px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22); }
-  .cta { margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; }
-  .btn { display:inline-block; text-decoration:none; font-weight:600; padding:11px 20px; border-radius:8px; font-size:.95rem; }
-  .btn.primary { background:var(--amber); color:#0E1116; }
-  .btn.ghost { border:1px solid rgba(255,255,255,.45); color:#fff; }
-  header figure { background:#fff; border-radius:14px; padding:14px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
-  header figcaption { font-size:.78rem; color:var(--muted); margin-top:6px; text-align:center; }
-  @media (max-width:860px) { header .wrap { grid-template-columns:1fr; } header { padding:40px 0 48px; } }
+  .hero { padding:96px 0 72px; }
+  .hero-top { display:flex; align-items:center; gap:14px; margin-bottom:34px; }
+  .hero-top img { width:46px; height:46px; border-radius:50%; object-fit:cover; filter:grayscale(1); }
+  .hero .lede { margin-top:30px; }
+  .cta { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-size:.95rem; font-weight:500; padding:13px 22px; border-radius:999px; transition:transform .15s, background .15s, border-color .15s; }
+  .btn.dark { background:var(--ink); color:#fff; }
+  .btn.dark:hover { background:#000; transform:translateY(-1px); }
+  .btn.line { border:1px solid var(--line); color:var(--ink); }
+  .btn.line:hover { border-color:var(--ink); }
+  .btn .arr { transition:transform .15s; }
+  .btn:hover .arr { transform:translateX(3px); }
+
+  .figures-strip { margin-top:80px; display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .figures-strip div { padding:26px 24px 24px 0; }
+  .figures-strip div + div { padding-left:24px; border-left:1px solid var(--line); }
+  .figures-strip b { display:block; font-family:var(--serif); font-weight:400; font-size:2.5rem; line-height:1; color:var(--ink); }
+  .figures-strip div > span { display:block; margin-top:10px; font-size:.86rem; color:var(--muted); line-height:1.45; }
+  @media (max-width:860px) { .figures-strip { grid-template-columns:1fr 1fr; } .figures-strip div:nth-child(3) { padding-left:0; border-left:0; } .figures-strip div:nth-child(n+3) { border-top:1px solid var(--line); } }
+
+  .showcase { margin-top:64px; background:var(--soft); border-radius:22px; padding:clamp(18px,4vw,44px); }
+  .showcase img { margin:0 auto; max-height:560px; mix-blend-mode:multiply; }
+  .cap { font-family:var(--mono); font-size:.72rem; letter-spacing:.03em; color:var(--muted); margin-top:14px; line-height:1.5; }
+  .showcase .cap { text-align:center; }
 
   /* sections */
-  section { padding:72px 0; }
-  section.alt { background:var(--bg); }
-  h2 { font-size:clamp(1.6rem,3vw,2.1rem); color:var(--navy); line-height:1.15; margin-top:6px; }
-  .eyebrow.dark { color:var(--teal); }
-  .lead { color:var(--muted); max-width:720px; margin-top:10px; }
-
-  /* stats */
-  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:28px; }
-  .stat { background:#fff; border-top:4px solid var(--teal); border-radius:0 0 10px 10px; padding:16px 18px; box-shadow:0 1px 3px rgba(14,17,22,.06); }
-  section:not(.alt) .stat { background:var(--bg); box-shadow:none; }
-  .stat .n { font-size:1.75rem; font-weight:700; color:var(--navy); line-height:1.1; }
-  .stat .l { font-size:.83rem; color:var(--muted); margin-top:4px; }
-  .stat.amber { border-color:var(--amber); } .stat.red { border-color:var(--red); } .stat.sky { border-color:var(--sky); }
-  @media (max-width:760px) { .stats { grid-template-columns:1fr 1fr; } }
+  section { padding:120px 0; }
+  .sec-head { display:grid; grid-template-columns:200px 1fr; gap:40px; margin-bottom:56px; }
+  .sec-head .label { padding-top:16px; }
+  @media (max-width:860px) { section { padding:84px 0; } .sec-head { grid-template-columns:1fr; gap:14px; margin-bottom:40px; } .sec-head .label { padding-top:0; } }
 
   /* project */
-  .project-head { display:flex; gap:18px; align-items:baseline; }
-  .project-head .num { font-size:3rem; font-weight:800; color:#D0D7DE; line-height:1; }
-  .tags { margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; }
-  .tags span { font-size:.78rem; font-weight:600; color:var(--teal); background:#DAFBE1; padding:3px 11px; border-radius:20px; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:30px; }
-  .grid2 figure img, .gallery img { border:1px solid var(--line); border-radius:10px; background:#fff; }
-  figure figcaption { font-size:.84rem; color:var(--muted); margin-top:8px; }
-  .finding { border-left:4px solid var(--teal); padding:2px 0 2px 14px; margin-bottom:16px; }
-  .finding b { color:var(--navy); display:block; }
-  .finding.amber { border-color:var(--amber); } .finding.red { border-color:var(--red); } .finding.sky { border-color:var(--sky); }
-  .verdict { margin-top:26px; background:var(--navy); color:#E6EDF3; border-radius:12px; padding:18px 22px; }
-  .verdict .k { color:var(--amber); font-size:.75rem; letter-spacing:.18em; font-weight:700; text-transform:uppercase; display:block; margin-bottom:4px; }
-  .verdict b { color:#fff; }
-  .method { margin-top:24px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-  .method div { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; font-size:.9rem; }
-  section:not(.alt) .method div { background:var(--bg); border-color:transparent; }
-  .method b { display:block; color:var(--navy); margin-bottom:2px; }
-  @media (max-width:860px) { .grid2 { grid-template-columns:1fr; } .method { grid-template-columns:1fr 1fr; } }
+  .project { border-top:1px solid var(--ink); padding-top:30px; }
+  .project + .project { margin-top:120px; }
+  .p-meta { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .p-num { font-family:var(--serif); font-style:italic; font-size:1.3rem; color:var(--green); }
+  .project h3.serif { font-size:clamp(1.9rem, 3.6vw, 2.8rem); line-height:1.06; margin-top:22px; max-width:900px; }
+  .p-intro { display:grid; grid-template-columns:1.25fr 1fr; gap:56px; margin-top:28px; }
+  .p-intro p { color:var(--text); }
+  .specs { font-size:.9rem; }
+  .specs div { display:grid; grid-template-columns:110px 1fr; gap:14px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .specs div:first-child { border-top:1px solid var(--line); }
+  .specs dt { font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding-top:3px; }
+  .specs dd { color:var(--ink); }
+  @media (max-width:860px) { .p-intro { grid-template-columns:1fr; gap:30px; } }
 
-  /* experience / skills */
-  .timeline { margin-top:26px; display:grid; gap:14px; }
-  .item { display:grid; grid-template-columns:170px 1fr; gap:18px; padding:16px 0; border-bottom:1px solid var(--line); }
-  .item .when { color:var(--muted); font-size:.9rem; font-weight:600; }
-  .item b { color:var(--navy); }
-  .item p { color:var(--muted); font-size:.93rem; margin-top:2px; }
-  @media (max-width:640px) { .item { grid-template-columns:1fr; gap:2px; } }
-  .skills { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px; }
-  .skills div { background:#fff; border-radius:12px; padding:18px 20px; border:1px solid var(--line); }
-  .skills h3 { font-size:1rem; color:var(--navy); margin-bottom:6px; }
-  .skills p { font-size:.92rem; color:var(--muted); }
-  @media (max-width:860px) { .skills { grid-template-columns:1fr; } }
+  .gallery { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:56px; }
+  .gallery figure { background:var(--soft); border-radius:18px; padding:22px; display:flex; flex-direction:column; justify-content:center; }
+  .gallery figure img { mix-blend-mode:multiply; margin:0 auto; }
+  .gallery figure.wide { grid-column:1 / -1; }
+  @media (max-width:760px) { .gallery { grid-template-columns:1fr; gap:18px; } .gallery figure { padding:14px; border-radius:14px; } }
+
+  .findings { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:56px; border-top:1px solid var(--line); }
+  .findings div { padding:26px 28px 6px 0; }
+  .findings div + div { padding-left:28px; border-left:1px solid var(--line); }
+  .findings b { display:block; font-family:var(--serif); font-weight:400; font-size:1.55rem; line-height:1.15; color:var(--ink); margin-bottom:10px; }
+  .findings p { font-size:.95rem; color:var(--muted); }
+  @media (max-width:860px) { .findings { grid-template-columns:1fr; } .findings div + div { padding-left:0; border-left:0; border-top:1px solid var(--line); } }
+
+  .callout { margin-top:44px; background:var(--ink); color:#C9CDD2; border-radius:18px; padding:30px 34px; display:grid; grid-template-columns:160px 1fr; gap:24px; align-items:baseline; }
+  .callout .label { color:#7EE2A0; }
+  .callout p { font-size:1.05rem; }
+  .callout strong { color:#fff; font-weight:500; }
+  @media (max-width:760px) { .callout { grid-template-columns:1fr; gap:10px; padding:24px; } }
+
+  .numbers { display:grid; grid-template-columns:repeat(4,1fr); margin-top:56px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .numbers div { padding:24px 22px 22px 0; }
+  .numbers div + div { padding-left:22px; border-left:1px solid var(--line); }
+  .numbers b { display:block; font-family:var(--mono); font-weight:500; font-size:1.6rem; color:var(--ink); letter-spacing:-.02em; }
+  .numbers span { display:block; margin-top:6px; font-size:.86rem; color:var(--muted); line-height:1.45; }
+  @media (max-width:860px) { .numbers { grid-template-columns:1fr 1fr; } .numbers div:nth-child(3) { padding-left:0; border-left:0; } .numbers div:nth-child(n+3) { border-top:1px solid var(--line); } }
+
+  /* experience */
+  .soft { background:var(--soft); }
+  .rows > div { display:grid; grid-template-columns:200px 1fr auto; gap:40px; padding:24px 0; border-top:1px solid #DCDCD8; align-items:baseline; }
+  .rows > div:last-child { border-bottom:1px solid #DCDCD8; }
+  .rows .when { font-family:var(--mono); font-size:.78rem; color:var(--muted); }
+  .rows b { display:block; font-weight:600; color:var(--ink); }
+  .rows p { color:var(--muted); font-size:.95rem; }
+  .rows .tag { font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--green); }
+  @media (max-width:760px) { .rows > div { grid-template-columns:1fr; gap:4px; } }
+
+  .tools { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:72px; }
+  .tools h4 { font-family:var(--mono); font-weight:500; font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:14px; }
+  .tools ul { list-style:none; }
+  .tools li { padding:9px 0; border-bottom:1px solid #DCDCD8; color:var(--ink); font-size:.97rem; }
+  @media (max-width:860px) { .tools { grid-template-columns:1fr; gap:34px; } }
 
   /* downloads */
-  .downloads { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:26px; }
-  .dl { display:block; text-decoration:none; border:1px solid var(--line); border-radius:12px; padding:18px; background:#fff; transition:transform .15s, box-shadow .15s; }
-  .dl:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(14,17,22,.1); }
-  .dl .t { font-size:.72rem; letter-spacing:.16em; font-weight:700; color:var(--teal); text-transform:uppercase; }
-  .dl b { display:block; color:var(--navy); margin-top:4px; }
-  .dl span { font-size:.84rem; color:var(--muted); }
-  @media (max-width:860px) { .downloads { grid-template-columns:1fr 1fr; } }
+  .dl-list a { display:grid; grid-template-columns:140px 1fr auto; align-items:center; gap:24px; padding:26px 0; border-top:1px solid var(--line); text-decoration:none; transition:padding .2s; }
+  .dl-list a:last-child { border-bottom:1px solid var(--line); }
+  .dl-list a:hover { padding-left:12px; }
+  .dl-list .kind { font-family:var(--mono); font-size:.72rem; color:var(--muted); letter-spacing:.06em; }
+  .dl-list b { font-family:var(--serif); font-weight:400; font-size:1.75rem; color:var(--ink); line-height:1.1; }
+  .dl-list .go { font-size:1.4rem; color:var(--green); transition:transform .2s; }
+  .dl-list a:hover .go { transform:translate(3px,-3px); }
+  @media (max-width:640px) { .dl-list a { grid-template-columns:1fr auto; gap:6px 16px; } .dl-list .kind { grid-column:1 / -1; } .dl-list b { font-size:1.4rem; } }
 
-  footer { background:var(--navy); color:#C9D1D9; padding:52px 0 36px; }
-  footer h2 { color:#fff; }
-  footer .contact { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
-  footer small { display:block; margin-top:36px; opacity:.6; font-size:.8rem; }
+  /* contact */
+  footer { background:var(--ink); color:#A9AFB6; padding:120px 0 40px; }
+  footer h2 { color:#fff; font-size:clamp(2.4rem, 6vw, 4.8rem); max-width:900px; }
+  footer h2 em { color:#7EE2A0; }
+  .mail { display:inline-block; margin-top:40px; font-family:var(--serif); font-size:clamp(1.5rem, 3.4vw, 2.4rem); color:#fff; text-decoration:none; border-bottom:1px solid #4A5058; padding-bottom:4px; transition:border-color .2s; }
+  .mail:hover { border-color:#7EE2A0; }
+  .foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-top:100px; padding-top:26px; border-top:1px solid #23272E; font-family:var(--mono); font-size:.74rem; }
+  .foot a { text-decoration:none; color:#A9AFB6; margin-left:22px; }
+  .foot a:first-child { margin-left:0; }
+  .foot a:hover { color:#fff; }
+
+  /* motion */
+  .reveal { opacity:0; transform:translateY(18px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
 
-<nav>
+<nav id="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Melih <b>Özkalp</b></a>
+    <a class="brand" href="#top">Melih <i>Özkalp</i></a>
     <div class="links">
-      <a href="#projects"><span class="en">Projects</span><span class="tr">Projeler</span></a>
-      <a href="#experience"><span class="en">Experience</span><span class="tr">Deneyim</span></a>
-      <a href="#downloads"><span class="en">CV &amp; Portfolio</span><span class="tr">CV ve Portfolyo</span></a>
+      <a href="#work"><span class="en">Work</span><span class="tr">Projeler</span></a>
+      <a href="#about"><span class="en">About</span><span class="tr">Hakkımda</span></a>
+      <a href="#files"><span class="en">CV</span><span class="tr">CV</span></a>
       <a href="#contact"><span class="en">Contact</span><span class="tr">İletişim</span></a>
       <button class="lang" id="langBtn" aria-label="Switch language">TR</button>
     </div>
   </div>
 </nav>
 
-<header id="top">
+<!-- HERO -->
+<header class="hero" id="top">
   <div class="wrap">
-    <div>
-      <div class="who">
-        <img src="img/photo.jpg" alt="Melih Özkalp">
-        <div>
-          <div class="eyebrow"><span class="en">Meteorological Engineer</span><span class="tr">Meteoroloji Mühendisi</span></div>
-          <h1>Melih Özkalp</h1>
-        </div>
-      </div>
-      <p class="role"><span class="en">Weather modelling · Climate data analysis · Climate risk</span><span class="tr">Hava modellemesi · İklim veri analizi · İklim riski</span></p>
-      <p class="pitch">
-        <span class="en">I turn atmospheric data into decisions, using <b>high-resolution WRF modelling</b>, <b>reanalysis and climate-model data</b> (ERA5, ERA5-Land, CMIP6) and <b>climate risk frameworks</b> for agriculture, cities and energy.</span>
-        <span class="tr">Atmosfer verisini karara dönüştürüyorum: tarım, şehirler ve enerji için <b>yüksek çözünürlüklü WRF modellemesi</b>, <b>yeniden analiz ve iklim modeli verileri</b> (ERA5, ERA5-Land, CMIP6) ve <b>iklim riski çerçeveleri</b> kullanıyorum.</span>
-      </p>
-      <div class="chips"><span class="chip">WRF</span><span class="chip">ERA5 / ERA5-Land</span><span class="chip">CMIP6</span><span class="chip">Python</span><span class="chip">NCL · CDO</span><span class="chip">IPCC AR6</span><span class="chip">EBRD GCAP</span></div>
-      <div class="cta">
-        <a class="btn primary" href="#projects"><span class="en">See the projects</span><span class="tr">Projeleri gör</span></a>
-        <a class="btn ghost" href="#downloads"><span class="en">Download CV</span><span class="tr">CV indir</span></a>
-      </div>
+    <div class="hero-top reveal">
+      <img src="img/photo.jpg" alt="Melih Özkalp">
+      <div class="label"><span class="dot"></span><span class="en">Meteorological Engineer · Istanbul</span><span class="tr">Meteoroloji Mühendisi · İstanbul</span></div>
     </div>
-    <figure>
-      <img src="img/m_3d.jpg" alt="3D terrain with WRF minimum temperature over Malatya">
-      <figcaption><span class="en">WRF night-time minimum temperature on 3D terrain, Malatya (1 km grid)</span><span class="tr">3B topoğrafya üzerinde WRF gece minimum sıcaklığı, Malatya (1 km grid)</span></figcaption>
+    <h1 class="reveal">
+      <span class="en">Turning atmospheric data<br>into <em>clear decisions.</em></span>
+      <span class="tr">Atmosfer verisini<br><em>net kararlara</em> dönüştürüyorum.</span>
+    </h1>
+    <p class="lede reveal">
+      <span class="en">I'm Melih, a meteorological engineer and MSc student in Atmospheric Sciences at ITU. I work with high-resolution weather models, reanalysis and climate-model data to understand climate risk for agriculture, cities and energy.</span>
+      <span class="tr">Ben Melih; İTÜ'de meteoroloji mühendisiyim ve Atmosfer Bilimleri yüksek lisansı yapıyorum. Tarım, şehirler ve enerji için iklim riskini anlamak amacıyla yüksek çözünürlüklü hava modelleri, yeniden analiz ve iklim modeli verileriyle çalışıyorum.</span>
+    </p>
+    <div class="cta reveal">
+      <a class="btn dark" href="#work"><span class="en">View selected work</span><span class="tr">Projeleri incele</span> <span class="arr">→</span></a>
+      <a class="btn line" href="files/Melih_Ozkalp_CV_EN.pdf" target="_blank" rel="noopener"><span class="en">Download CV</span><span class="tr">CV indir</span></a>
+    </div>
+
+    <div class="figures-strip reveal">
+      <div><b>1 km</b><span class="en">finest WRF grid, three nested domains</span><span class="tr">en ince WRF gridi, iç içe üç domain</span></div>
+      <div><b><span class="en">85 yrs</span><span class="tr">85 yıl</span></b><span class="en">of ERA5 data analysed, 1940–2025</span><span class="tr">ERA5 verisi analiz edildi, 1940–2025</span></div>
+      <div><b>4</b><span class="en">CMIP6 SSP scenarios projected to 2100</span><span class="tr">CMIP6 SSP senaryosu, 2100'e kadar</span></div>
+      <div><b>256</b><span class="en">sector–hazard cells in one risk matrix</span><span class="tr">sektör–tehlike hücresi, tek risk matrisi</span></div>
+    </div>
+
+    <figure class="showcase reveal">
+      <img src="img/m_3d.jpg" alt="WRF night-time minimum temperature on 3D terrain, Malatya">
+      <figcaption class="cap"><span class="en">Fig. — WRF night-time minimum 2 m temperature draped on 3D terrain · Malatya · 1 km grid · 13–14 April 2024</span><span class="tr">Şekil — 3B topoğrafya üzerinde WRF gece minimum 2 m sıcaklığı · Malatya · 1 km grid · 13–14 Nisan 2024</span></figcaption>
     </figure>
   </div>
 </header>
 
-<!-- PROJECT 1 -->
-<section id="projects">
+<!-- WORK -->
+<section id="work" style="padding-top:60px">
   <div class="wrap">
-    <div class="project-head"><div class="num">01</div><div>
-      <div class="eyebrow dark"><span class="en">BSc graduation project · ITU · advisor Prof. Dr. Mikdat Kadıoğlu</span><span class="tr">Lisans bitirme projesi · İTÜ · danışman Prof. Dr. Mikdat Kadıoğlu</span></div>
-      <h2><span class="en">Modelling spring late frosts in Malatya</span><span class="tr">Malatya ilkbahar geç donlarının modellenmesi</span></h2>
-    </div></div>
-    <p class="lead"><span class="en">Late frosts during blossoming can wipe out Malatya's apricot harvest. I compared a nested WRF run with ERA5-Land and AgERA5 to find out which dataset reflects frost correctly, then mapped when and where frost concentrates in March–April 2024.</span><span class="tr">Çiçeklenme dönemindeki geç donlar Malatya'nın kayısı hasadını yok edebilir. Donu hangi verinin doğru yansıttığını bulmak için iç içe bir WRF koşusunu ERA5-Land ve AgERA5 ile karşılaştırdım; ardından Mart–Nisan 2024'te donun ne zaman ve nerede yoğunlaştığını haritaladım.</span></p>
-    <div class="tags"><span>WRF 9–3–1 km</span><span>ERA5-Land</span><span>AgERA5</span><span>ITU UHeM HPC</span><span>Python · NCL · CDO</span></div>
-
-    <div class="method">
-      <div><b><span class="en">Model</span><span class="tr">Model</span></b><span class="en">WRF, 3 nested domains (9 → 3 → 1 km), 8–14 April 2024</span><span class="tr">WRF, iç içe 3 domain (9 → 3 → 1 km), 8–14 Nisan 2024</span></div>
-      <div><b><span class="en">Physics</span><span class="tr">Fizik</span></b>WSM3 · Noah LSM · YSU PBL · RRTM/Dudhia · Kain-Fritsch</div>
-      <div><b><span class="en">Comparison</span><span class="tr">Karşılaştırma</span></b><span class="en">Reanalyses regridded to the 1 km grid; bias maps and 4 sites at different altitudes</span><span class="tr">Yeniden analizler 1 km gride eşlendi; bias haritaları ve farklı rakımlarda 4 nokta</span></div>
-      <div><b><span class="en">Frost classes</span><span class="tr">Don sınıfları</span></b><span class="en">Thresholds at −4.4 / −2.2 / 0 °C, plus dew point, wind and soil checks at 0–2 °C</span><span class="tr">−4,4 / −2,2 / 0 °C eşikleri; 0–2 °C'de çiy noktası, rüzgâr ve toprak kontrolü</span></div>
+    <div class="sec-head reveal">
+      <div class="label"><span class="en">Selected work</span><span class="tr">Seçili projeler</span></div>
+      <h2><span class="en">Two projects, one question: <em>what does the data actually say?</em></span><span class="tr">İki proje, tek soru: <em>veri gerçekte ne söylüyor?</em></span></h2>
     </div>
 
-    <div class="grid2">
-      <figure>
-        <img src="img/m_bias.jpg" alt="" loading="lazy">
-        <figcaption><span class="en">WRF minus ERA5-Land night-time minimum temperature (13–14 April 2024). The differences follow ridges and valleys.</span><span class="tr">WRF eksi ERA5-Land gece minimum sıcaklık farkı (13–14 Nisan 2024). Farklar sırt ve vadileri izliyor.</span></figcaption>
-      </figure>
-      <div>
-        <div class="finding"><b><span class="en">Local deviations up to ±8 °C</span><span class="tr">±8 °C'ye varan yerel sapmalar</span></b><span class="en">WRF resolves altitude-dependent cooling that the 9–11 km products smooth out.</span><span class="tr">WRF, 9–11 km ürünlerin yumuşattığı rakıma bağlı soğumayı çözümlüyor.</span></div>
-        <div class="finding amber"><b><span class="en">Systematic altitude bias</span><span class="tr">Rakıma bağlı sistematik fark</span></b><span class="en">WRF is colder than ERA5-Land at high sites and warmer at low sites.</span><span class="tr">WRF yüksek noktalarda ERA5-Land'den daha soğuk, alçak noktalarda daha sıcak.</span></div>
-        <div class="finding sky"><b><span class="en">Means agree within ±2 °C</span><span class="tr">Ortalamalar ±2 °C içinde uyumlu</span></b><span class="en">Night-time means of the three datasets agree at the selected sites.</span><span class="tr">Seçilen noktalarda üç verinin gece ortalamaları uyumlu.</span></div>
-        <div class="verdict"><span class="k"><span class="en">Decision</span><span class="tr">Karar</span></span><span class="en"><b>ERA5-Land was selected for region-wide frost analysis</b> (hourly, 9 km, all fields needed for the risk classes, no run cost). WRF is kept as a complement for local detail.</span><span class="tr"><b>Bölge geneli don analizi için ERA5-Land seçildi</b> (saatlik, 9 km, risk sınıfları için gereken tüm alanlar, koşturma maliyeti yok). Yerel detay için WRF tamamlayıcı olarak kullanılıyor.</span></div>
+    <!-- P1 -->
+    <article class="project reveal">
+      <div class="p-meta">
+        <span class="p-num">01</span>
+        <span class="label"><span class="en">BSc graduation project · ITU · 2025</span><span class="tr">Lisans bitirme projesi · İTÜ · 2025</span></span>
       </div>
-    </div>
-
-    <div class="grid2">
-      <figure>
-        <img src="img/m_nights.jpg" alt="" loading="lazy">
-        <figcaption><span class="en">Number of frost nights, March–April 2024 (ERA5-Land): over 25 in cold-air basins, 5–8 in lower areas.</span><span class="tr">Donlu gece sayısı, Mart–Nisan 2024 (ERA5-Land): soğuk hava çanaklarında 25'in üzerinde, alçak alanlarda 5–8.</span></figcaption>
-      </figure>
-      <figure>
-        <img src="img/m_hours.jpg" alt="" loading="lazy">
-        <figcaption><span class="en">Share of frost-affected area by local hour and frost class: frost peaks just before sunrise.</span><span class="tr">Lokal saate ve don sınıfına göre donlu alan oranı: don gün doğumundan hemen önce zirve yapıyor.</span></figcaption>
-      </figure>
-    </div>
-    <div class="stats">
-      <div class="stat red"><div class="n"><span class="en">~90%</span><span class="tr">~%90</span></div><div class="l"><span class="en">peak share of the area under frost</span><span class="tr">donlu alanın zirve oranı</span></div></div>
-      <div class="stat amber"><div class="n">05–07</div><div class="l"><span class="en">local hours with the largest frost area</span><span class="tr">en geniş donlu alanın görüldüğü lokal saatler</span></div></div>
-      <div class="stat"><div class="n">33</div><div class="l"><span class="en">days with frost somewhere in the region</span><span class="tr">bölgede don görülen gün</span></div></div>
-      <div class="stat sky"><div class="n"><span class="en">28.6%</span><span class="tr">%28,6</span></div><div class="l"><span class="en">of the area had frost at least once</span><span class="tr">alanın en az bir kez don gören oranı</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECT 2 -->
-<section class="alt">
-  <div class="wrap">
-    <div class="project-head"><div class="num">02</div><div>
-      <div class="eyebrow dark"><span class="en">MSc course project · Climate Risk Management · ITU</span><span class="tr">Yüksek lisans dersi projesi · İklim Risk Yönetimi · İTÜ</span></div>
-      <h2><span class="en">Climate risk assessment for Mersin's Local Climate Action Plan</span><span class="tr">Mersin Yerel İklim Değişikliği Eylem Planı için iklim risk analizi</span></h2>
-    </div></div>
-    <p class="lead"><span class="en">Climate Law No. 7442 requires every province to prepare a Local Climate Change Action Plan (YİDEP). I built the scientific basis for Mersin, a coastal metropolis with a major port and the Çukurova farming basin: observed trends, CMIP6 projections and a 16 × 16 sector-hazard risk matrix.</span><span class="tr">7442 sayılı İklim Kanunu her ilin Yerel İklim Değişikliği Eylem Planı (YİDEP) hazırlamasını zorunlu kılıyor. Büyük bir limana ve Çukurova tarım havzasına sahip kıyı kenti Mersin için planın bilimsel temelini oluşturdum: gözlenen trendler, CMIP6 projeksiyonları ve 16 × 16 sektör-tehlike risk matrisi.</span></p>
-    <div class="tags"><span>ERA5 1940–2025</span><span>Mann-Kendall / Sen</span><span>CMIP6 SSP</span><span>SPEI / SPI</span><span>AHP</span><span>EBRD GCAP</span><span>IPCC AR6</span></div>
-
-    <div class="stats">
-      <div class="stat red"><div class="n"><span class="en">+0.22 °C</span><span class="tr">+0,22 °C</span></div><div class="l"><span class="en">warming per decade, 1940–2025 (p &lt; 0.001)</span><span class="tr">10 yılda ısınma, 1940–2025 (p &lt; 0,001)</span></div></div>
-      <div class="stat amber"><div class="n">+60</div><div class="l"><span class="en">more hot days (&gt;35 °C) a year by 2100, SSP5-8.5</span><span class="tr">2100'e kadar yılda ek sıcak gün (&gt;35 °C), SSP5-8.5</span></div></div>
-      <div class="stat sky"><div class="n"><span class="en">−2.5 … −3.0</span><span class="tr">−2,5 … −3,0</span></div><div class="l"><span class="en">SPEI by 2100 under high emissions</span><span class="tr">yüksek emisyonda 2100 SPEI değeri</span></div></div>
-      <div class="stat"><div class="n">256</div><div class="l"><span class="en">sector-hazard cells scored; ~10% high or very high</span><span class="tr">puanlanan sektör-tehlike hücresi; ~%10'u yüksek/çok yüksek</span></div></div>
-    </div>
-
-    <div class="grid2">
-      <figure>
-        <img src="img/k_trend.jpg" alt="" loading="lazy">
-        <figcaption><span class="en">Annual mean temperature in Mersin, 1940–2025 (ERA5), with Sen trend. Rainfall shows no significant trend.</span><span class="tr">Mersin yıllık ortalama sıcaklık, 1940–2025 (ERA5), Sen trendi ile. Yağışta anlamlı trend yok.</span></figcaption>
-      </figure>
-      <figure>
-        <img src="img/k_spei.jpg" alt="" loading="lazy">
-        <figcaption><span class="en">Annual SPEI anomaly by SSP scenario, 1950–2100 (CMIP6). Negative values mean drying.</span><span class="tr">SSP senaryolarına göre yıllık SPEI anomalisi, 1950–2100 (CMIP6). Negatif değerler kuraklaşmayı gösterir.</span></figcaption>
-      </figure>
-    </div>
-
-    <div class="grid2">
-      <div>
-        <div class="finding red"><b><span class="en">Drought without less rain</span><span class="tr">Yağış azalmadan kuraklık</span></b><span class="en">ERA5 rainfall has no trend, yet SPEI heads to severe drought: warming raises evaporative demand. SPI alone would miss this.</span><span class="tr">ERA5 yağışında trend yok, ama SPEI şiddetli kuraklığa gidiyor: ısınma buharlaşma talebini artırıyor. Tek başına SPI bunu kaçırırdı.</span></div>
-        <div class="finding amber"><b><span class="en">Risk = Likelihood × [(Exposure × Sensitivity) − Adaptive capacity]</span><span class="tr">Risk = Olasılık × [(Maruziyet × Duyarlılık) − Uyum kapasitesi]</span></b><span class="en">Likelihood from ERA5 / CMIP6 and an AHP ranking; the other terms scored 1–5 for 16 sectors × 16 hazards.</span><span class="tr">Olasılık ERA5 / CMIP6 ve AHP sıralamasından; diğer bileşenler 16 sektör × 16 tehlike için 1–5 arası puanlandı.</span></div>
-        <div class="finding sky"><b><span class="en">Four priority risk clusters</span><span class="tr">Dört öncelikli risk kümesi</span></b><span class="en">Drought and water scarcity · heatwaves and urban heat · sea-level rise and flash floods · wildfire.</span><span class="tr">Kuraklık ve su kıtlığı · sıcak hava dalgası ve kent ısı adası · deniz seviyesi yükselmesi ve ani sel · orman yangını.</span></div>
+      <h3 class="serif"><span class="en">Modelling spring late frosts in Malatya — which dataset can we trust?</span><span class="tr">Malatya'da ilkbahar geç donlarının modellenmesi: hangi veriye güvenebiliriz?</span></h3>
+      <div class="p-intro">
+        <div>
+          <p><span class="en">Late frosts during blossoming can wipe out Malatya's apricot harvest. I ran a nested WRF simulation and benchmarked it against two reanalysis products, then built an hourly frost-risk classification to map when and where frost strikes. The idea was supported by TARSİM, Türkiye's agricultural insurance pool.</span><span class="tr">Çiçeklenme dönemindeki geç donlar Malatya'nın kayısı hasadını yok edebilir. İç içe bir WRF simülasyonu koşturup iki yeniden analiz ürünüyle karşılaştırdım; ardından donun ne zaman ve nerede vurduğunu haritalamak için saatlik bir don riski sınıflandırması kurdum. Fikir, Türkiye'nin tarım sigortası havuzu TARSİM tarafından desteklendi.</span></p>
+          <p class="muted" style="margin-top:14px;font-size:.92rem"><span class="en">Advisor: Prof. Dr. Mikdat Kadıoğlu</span><span class="tr">Danışman: Prof. Dr. Mikdat Kadıoğlu</span></p>
+        </div>
+        <dl class="specs">
+          <div><dt><span class="en">Model</span><span class="tr">Model</span></dt><dd><span class="en">WRF, nested 9 → 3 → 1 km, 8–14 April 2024</span><span class="tr">WRF, iç içe 9 → 3 → 1 km, 8–14 Nisan 2024</span></dd></div>
+          <div><dt><span class="en">Physics</span><span class="tr">Fizik</span></dt><dd>WSM3 · Noah LSM · YSU · RRTM / Dudhia · Kain-Fritsch</dd></div>
+          <div><dt><span class="en">Data</span><span class="tr">Veri</span></dt><dd><span class="en">ERA5-Land (9 km, hourly) · AgERA5 (11 km, daily)</span><span class="tr">ERA5-Land (9 km, saatlik) · AgERA5 (11 km, günlük)</span></dd></div>
+          <div><dt><span class="en">Compute</span><span class="tr">Hesaplama</span></dt><dd><span class="en">ITU UHeM supercomputer · Python, NCL, CDO</span><span class="tr">İTÜ UHeM süper bilgisayarı · Python, NCL, CDO</span></dd></div>
+        </dl>
       </div>
-      <figure>
-        <img src="img/k_riskdist.jpg" alt="" loading="lazy">
-        <figcaption><span class="en">Distribution of the 256 sector-hazard cells by composite risk level.</span><span class="tr">256 sektör-tehlike hücresinin bileşik risk düzeyine göre dağılımı.</span></figcaption>
-      </figure>
-    </div>
+
+      <div class="gallery">
+        <figure>
+          <img src="img/m_bias.jpg" alt="" loading="lazy">
+          <figcaption class="cap"><span class="en">WRF − ERA5-Land, night-time minimum temperature. Differences trace ridges and valleys.</span><span class="tr">WRF − ERA5-Land, gece minimum sıcaklık. Farklar sırtları ve vadileri izliyor.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="img/m_nights.jpg" alt="" loading="lazy">
+          <figcaption class="cap"><span class="en">Frost nights, March–April 2024. Over 25 in cold-air basins, 5–8 in lower areas.</span><span class="tr">Donlu gece sayısı, Mart–Nisan 2024. Soğuk hava çanaklarında 25'in üzerinde, alçak alanlarda 5–8.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="findings">
+        <div><b><span class="en">Up to ±8 °C locally</span><span class="tr">Yerelde ±8 °C'ye kadar</span></b><p><span class="en">WRF resolves altitude-driven cooling that 9–11 km products smooth out.</span><span class="tr">WRF, 9–11 km ürünlerin yumuşattığı rakıma bağlı soğumayı çözümlüyor.</span></p></div>
+        <div><b><span class="en">Means agree within ±2 °C</span><span class="tr">Ortalamalar ±2 °C içinde</span></b><p><span class="en">All three datasets agree on night-time means at the four study sites.</span><span class="tr">Üç veri de dört çalışma noktasında gece ortalamalarında uyumlu.</span></p></div>
+        <div><b><span class="en">Frost peaks at 05–07</span><span class="tr">Don 05–07'de zirvede</span></b><p><span class="en">Up to ~90% of the area was under frost, just before sunrise.</span><span class="tr">Alanın ~%90'ına kadarı, gün doğumundan hemen önce donda.</span></p></div>
+      </div>
+
+      <div class="callout">
+        <div class="label"><span class="en">Outcome</span><span class="tr">Sonuç</span></div>
+        <p><span class="en"><strong>ERA5-Land was selected for region-wide frost monitoring:</strong> hourly, 9 km, with every field the risk classes need and no model-run cost. WRF stays as a complement where parcel-level detail matters.</span><span class="tr"><strong>Bölge geneli don takibi için ERA5-Land seçildi:</strong> saatlik, 9 km, risk sınıflarının gerektirdiği tüm alanlar ve model koşturma maliyeti yok. Parsel ölçeğinde detay gereken yerlerde WRF tamamlayıcı olarak kalıyor.</span></p>
+      </div>
+    </article>
+
+    <!-- P2 -->
+    <article class="project reveal">
+      <div class="p-meta">
+        <span class="p-num">02</span>
+        <span class="label"><span class="en">MSc course project · Climate Risk Management · ITU</span><span class="tr">Yüksek lisans dersi projesi · İklim Risk Yönetimi · İTÜ</span></span>
+      </div>
+      <h3 class="serif"><span class="en">A climate risk assessment for Mersin's Local Climate Action Plan</span><span class="tr">Mersin Yerel İklim Değişikliği Eylem Planı için iklim risk analizi</span></h3>
+      <div class="p-intro">
+        <div>
+          <p><span class="en">Türkiye's Climate Law No. 7442 requires every province to prepare a Local Climate Change Action Plan (YİDEP). For Mersin, a coastal city with a major port and the Çukurova farming basin, I built the scientific basis: observed trends, future projections and a full sector-by-hazard risk matrix.</span><span class="tr">7442 sayılı İklim Kanunu her ilin Yerel İklim Değişikliği Eylem Planı (YİDEP) hazırlamasını zorunlu kılıyor. Büyük bir limana ve Çukurova tarım havzasına sahip kıyı kenti Mersin için planın bilimsel temelini oluşturdum: gözlenen trendler, gelecek projeksiyonları ve sektör–tehlike risk matrisi.</span></p>
+        </div>
+        <dl class="specs">
+          <div><dt><span class="en">Observed</span><span class="tr">Gözlem</span></dt><dd><span class="en">ERA5 1940–2025 · Mann-Kendall / Sen · ETCCDI</span><span class="tr">ERA5 1940–2025 · Mann-Kendall / Sen · ETCCDI</span></dd></div>
+          <div><dt><span class="en">Future</span><span class="tr">Gelecek</span></dt><dd><span class="en">CMIP6 ensemble, four SSPs · hot days, SPEI, CDD</span><span class="tr">CMIP6 ortalaması, dört SSP · sıcak gün, SPEI, CDD</span></dd></div>
+          <div><dt><span class="en">Risk</span><span class="tr">Risk</span></dt><dd><span class="en">16 × 16 matrix · AHP · EBRD GCAP · IPCC AR6</span><span class="tr">16 × 16 matris · AHP · EBRD GCAP · IPCC AR6</span></dd></div>
+        </dl>
+      </div>
+
+      <div class="numbers">
+        <div><b>+0.22 °C</b><span class="en">warming per decade since 1940 (p &lt; 0.001)</span><span class="tr">1940'tan bu yana 10 yılda ısınma (p &lt; 0,001)</span></div>
+        <div><b>+60</b><span class="en">more days above 35 °C a year by 2100 (SSP5-8.5)</span><span class="tr">2100'e kadar yılda ek 35 °C üstü gün (SSP5-8.5)</span></div>
+        <div><b>−2.5…−3.0</b><span class="en">SPEI by 2100 under high emissions</span><span class="tr">yüksek emisyonda 2100 SPEI değeri</span></div>
+        <div><b>~10%</b><span class="en">of 256 sector–hazard cells rated high or very high</span><span class="tr">256 hücrenin yüksek veya çok yüksek riskli oranı</span></div>
+      </div>
+
+      <div class="gallery">
+        <figure>
+          <img src="img/k_trend.jpg" alt="" loading="lazy">
+          <figcaption class="cap"><span class="en">Annual mean temperature, Mersin, 1940–2025 (ERA5), with Sen trend.</span><span class="tr">Mersin yıllık ortalama sıcaklık, 1940–2025 (ERA5), Sen trendi ile.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="img/k_spei.jpg" alt="" loading="lazy">
+          <figcaption class="cap"><span class="en">SPEI anomaly by SSP scenario, 1950–2100 (CMIP6). Negative means drying.</span><span class="tr">SSP senaryolarına göre SPEI anomalisi, 1950–2100 (CMIP6). Negatif değer kuraklaşma demek.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="callout">
+        <div class="label"><span class="en">Key insight</span><span class="tr">Ana çıkarım</span></div>
+        <p><span class="en"><strong>Drought is coming without less rain.</strong> Rainfall shows no significant trend, yet warming drives up evaporative demand and pushes SPEI towards severe drought. A rainfall-only index would miss it. The four priority risk clusters: drought and water scarcity, heatwaves, sea-level rise and flash floods, and wildfire.</span><span class="tr"><strong>Kuraklık, yağış azalmadan geliyor.</strong> Yağışta anlamlı bir trend yok; ama ısınma buharlaşma talebini artırıp SPEI'yi şiddetli kuraklığa itiyor. Sadece yağışa bakan bir endeks bunu kaçırırdı. Dört öncelikli risk kümesi: kuraklık ve su kıtlığı, sıcak hava dalgaları, deniz seviyesi yükselmesi ve ani sel, orman yangını.</span></p>
+      </div>
+    </article>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
+<!-- ABOUT -->
+<section class="soft" id="about">
   <div class="wrap">
-    <div class="eyebrow dark"><span class="en">Background</span><span class="tr">Geçmiş</span></div>
-    <h2><span class="en">Experience &amp; education</span><span class="tr">Deneyim ve eğitim</span></h2>
-    <div class="timeline">
-      <div class="item"><div class="when">04/2025 – 06/2026</div><div><b>Arup</b> · <span class="en">Sustainability &amp; Energy Consulting Intern</span><span class="tr">Sürdürülebilirlik ve Enerji Danışmanlığı Stajyeri</span><p><span class="en">Climate resilience, renewable energy and decarbonisation projects.</span><span class="tr">İklim dayanıklılığı, yenilenebilir enerji ve karbonsuzlaşma projeleri.</span></p></div></div>
-      <div class="item"><div class="when">08/2024 – 09/2024</div><div><b><span class="en">Turkish State Meteorological Service (MGM)</span><span class="tr">Meteoroloji Genel Müdürlüğü (MGM)</span></b> · <span class="en">Meteorology Intern, 2nd Regional Directorate</span><span class="tr">Meteoroloji Stajyeri, 2. Bölge Müdürlüğü</span></div></div>
-      <div class="item"><div class="when">07/2023 – 08/2023</div><div><b>Arup</b> · <span class="en">Sustainability Intern</span><span class="tr">Sürdürülebilirlik Stajyeri</span></div></div>
-      <div class="item"><div class="when"><span class="en">01/2026 – present</span><span class="tr">01/2026 – devam</span></div><div><b><span class="en">MSc in Atmospheric Sciences</span><span class="tr">Atmosfer Bilimleri Yüksek Lisans</span></b> · <span class="en">Istanbul Technical University</span><span class="tr">İstanbul Teknik Üniversitesi</span></div></div>
-      <div class="item"><div class="when">09/2021 – 01/2026</div><div><b><span class="en">BSc in Meteorological Engineering</span><span class="tr">Meteoroloji Mühendisliği Lisans</span></b> · <span class="en">Istanbul Technical University</span><span class="tr">İstanbul Teknik Üniversitesi</span></div></div>
+    <div class="sec-head reveal">
+      <div class="label"><span class="en">Background</span><span class="tr">Geçmiş</span></div>
+      <h2><span class="en">Trained in atmospheric science, <em>shaped by consulting.</em></span><span class="tr">Atmosfer biliminde yetiştim, <em>danışmanlıkla şekillendim.</em></span></h2>
+    </div>
+    <div class="rows reveal">
+      <div><span class="when">04/2025 — 06/2026</span><div><b>Arup</b><p><span class="en">Sustainability &amp; Energy Consulting Intern · climate resilience, renewable energy and decarbonisation projects</span><span class="tr">Sürdürülebilirlik ve Enerji Danışmanlığı Stajyeri · iklim dayanıklılığı, yenilenebilir enerji ve karbonsuzlaşma projeleri</span></p></div><span class="tag"><span class="en">Work</span><span class="tr">İş</span></span></div>
+      <div><span class="when">08/2024 — 09/2024</span><div><b><span class="en">Turkish State Meteorological Service</span><span class="tr">Meteoroloji Genel Müdürlüğü</span></b><p><span class="en">Meteorology Intern · 2nd Regional Directorate, İzmir</span><span class="tr">Meteoroloji Stajyeri · 2. Bölge Müdürlüğü, İzmir</span></p></div><span class="tag"><span class="en">Work</span><span class="tr">İş</span></span></div>
+      <div><span class="when">07/2023 — 08/2023</span><div><b>Arup</b><p><span class="en">Sustainability Intern</span><span class="tr">Sürdürülebilirlik Stajyeri</span></p></div><span class="tag"><span class="en">Work</span><span class="tr">İş</span></span></div>
+      <div><span class="when"><span class="en">01/2026 — now</span><span class="tr">01/2026 — devam</span></span><div><b><span class="en">MSc, Atmospheric Sciences</span><span class="tr">Yüksek Lisans, Atmosfer Bilimleri</span></b><p><span class="en">Istanbul Technical University</span><span class="tr">İstanbul Teknik Üniversitesi</span></p></div><span class="tag"><span class="en">Study</span><span class="tr">Eğitim</span></span></div>
+      <div><span class="when">09/2021 — 01/2026</span><div><b><span class="en">BSc, Meteorological Engineering</span><span class="tr">Lisans, Meteoroloji Mühendisliği</span></b><p><span class="en">Istanbul Technical University</span><span class="tr">İstanbul Teknik Üniversitesi</span></p></div><span class="tag"><span class="en">Study</span><span class="tr">Eğitim</span></span></div>
+    </div>
+
+    <div class="tools reveal">
+      <div><h4><span class="en">Modelling &amp; data</span><span class="tr">Modelleme ve veri</span></h4><ul><li>WRF</li><li>ERA5 · ERA5-Land · AgERA5</li><li>CMIP6 / SSP scenarios</li><li>NetCDF · regridding</li></ul></div>
+      <div><h4><span class="en">Analysis &amp; risk</span><span class="tr">Analiz ve risk</span></h4><ul><li>Mann-Kendall · Sen slope</li><li>SPI · SPEI · ETCCDI</li><li>AHP · risk matrices</li><li>IPCC AR6 · EBRD GCAP · ISO 31000</li></ul></div>
+      <div><h4><span class="en">Code &amp; languages</span><span class="tr">Kod ve diller</span></h4><ul><li>Python · NCL · CDO</li><li>MATLAB · R · Linux / HPC</li><li><span class="en">Turkish — native</span><span class="tr">Türkçe — ana dil</span></li><li><span class="en">English — B2 (YDS 70/100)</span><span class="tr">İngilizce — B2 (YDS 70/100)</span></li></ul></div>
     </div>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section class="alt">
+<!-- FILES -->
+<section id="files">
   <div class="wrap">
-    <div class="eyebrow dark"><span class="en">Toolkit</span><span class="tr">Araçlar</span></div>
-    <h2><span class="en">What I work with</span><span class="tr">Neyle çalışıyorum</span></h2>
-    <div class="skills">
-      <div><h3><span class="en">Modelling &amp; data</span><span class="tr">Modelleme ve veri</span></h3><p><span class="en">WRF (nesting, physics selection, HPC runs) · ERA5, ERA5-Land, AgERA5, CMIP6 · regridding and area weighting</span><span class="tr">WRF (iç içe domain, fizik seçimi, HPC koşuları) · ERA5, ERA5-Land, AgERA5, CMIP6 · yeniden gridleme ve alan ağırlıklandırma</span></p></div>
-      <div><h3><span class="en">Analysis &amp; risk</span><span class="tr">Analiz ve risk</span></h3><p><span class="en">Bias mapping · Mann-Kendall / Sen · ETCCDI · SPI / SPEI · AHP · IPCC AR6, EBRD GCAP, ISO 31000</span><span class="tr">Bias haritalama · Mann-Kendall / Sen · ETCCDI · SPI / SPEI · AHP · IPCC AR6, EBRD GCAP, ISO 31000</span></p></div>
-      <div><h3><span class="en">Code &amp; languages</span><span class="tr">Kod ve diller</span></h3><p><span class="en">Python, NCL, CDO, MATLAB, R, Linux · Turkish (native), English (YDS 70/100)</span><span class="tr">Python, NCL, CDO, MATLAB, R, Linux · Türkçe (ana dil), İngilizce (YDS 70/100)</span></p></div>
+    <div class="sec-head reveal">
+      <div class="label"><span class="en">Documents</span><span class="tr">Belgeler</span></div>
+      <h2><span class="en">CV and project portfolio.</span><span class="tr">CV ve proje portfolyosu.</span></h2>
+    </div>
+    <div class="dl-list reveal">
+      <a href="files/Melih_Ozkalp_CV_EN.pdf" target="_blank" rel="noopener"><span class="kind">PDF · EN · 1 p.</span><b>Curriculum Vitae</b><span class="go">↗</span></a>
+      <a href="files/Melih_Ozkalp_CV_TR.pdf" target="_blank" rel="noopener"><span class="kind">PDF · TR · 1 s.</span><b>Özgeçmiş</b><span class="go">↗</span></a>
+      <a href="files/Melih_Ozkalp_Portfolio_EN.pdf" target="_blank" rel="noopener"><span class="kind">PDF · EN · 8 p.</span><b>Project Portfolio</b><span class="go">↗</span></a>
+      <a href="files/Melih_Ozkalp_Portfolyo_TR.pdf" target="_blank" rel="noopener"><span class="kind">PDF · TR · 8 s.</span><b>Proje Portfolyosu</b><span class="go">↗</span></a>
     </div>
   </div>
 </section>
 
-<!-- DOWNLOADS -->
-<section id="downloads">
-  <div class="wrap">
-    <div class="eyebrow dark"><span class="en">Downloads</span><span class="tr">İndirmeler</span></div>
-    <h2><span class="en">CV &amp; portfolio</span><span class="tr">CV ve portfolyo</span></h2>
-    <div class="downloads">
-      <a class="dl" href="files/Melih_Ozkalp_CV_EN.pdf" target="_blank" rel="noopener"><div class="t">PDF · EN</div><b>Curriculum Vitae</b><span>1 page</span></a>
-      <a class="dl" href="files/Melih_Ozkalp_CV_TR.pdf" target="_blank" rel="noopener"><div class="t">PDF · TR</div><b>Özgeçmiş</b><span>1 sayfa</span></a>
-      <a class="dl" href="files/Melih_Ozkalp_Portfolio_EN.pdf" target="_blank" rel="noopener"><div class="t">PDF · EN</div><b>Project Portfolio</b><span>8 pages</span></a>
-      <a class="dl" href="files/Melih_Ozkalp_Portfolyo_TR.pdf" target="_blank" rel="noopener"><div class="t">PDF · TR</div><b>Proje Portfolyosu</b><span>8 sayfa</span></a>
-    </div>
-  </div>
-</section>
-
+<!-- CONTACT -->
 <footer id="contact">
   <div class="wrap">
-    <div class="eyebrow"><span class="en">Contact</span><span class="tr">İletişim</span></div>
-    <h2><span class="en">Let's turn weather and climate data into decisions.</span><span class="tr">Hava ve iklim verisini birlikte karara dönüştürelim.</span></h2>
-    <div class="contact">
-      <a class="btn primary" href="mailto:melihozkalp@gmail.com">melihozkalp@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/melihozkalp" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="label reveal" style="color:#7EE2A0"><span class="en">Contact</span><span class="tr">İletişim</span></div>
+    <h2 class="reveal" style="margin-top:20px"><span class="en">Let's turn weather and climate data into <em>decisions.</em></span><span class="tr">Hava ve iklim verisini birlikte <em>karara</em> dönüştürelim.</span></h2>
+    <a class="mail" href="mailto:melihozkalp@gmail.com">melihozkalp@gmail.com</a>
+    <div class="foot">
+      <span>© <span class="en">December 2026</span><span class="tr">Aralık 2026</span> · Melih Özkalp · <span class="en">Istanbul</span><span class="tr">İstanbul</span></span>
+      <span><a href="https://www.linkedin.com/in/melihozkalp" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/melihozkalp" target="_blank" rel="noopener">GitHub ↗</a></span>
     </div>
-    <small>© <span class="en">December 2026</span><span class="tr">Aralık 2026</span> · Melih Özkalp · <span class="en">Istanbul, Türkiye</span><span class="tr">İstanbul, Türkiye</span></small>
   </div>
 </footer>
 
@@ -316,6 +379,15 @@
   let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
   setLang(saved || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en'));
   btn.addEventListener('click', () => setLang(root.dataset.lang === 'en' ? 'tr' : 'en'));
+
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => io.observe(el));
+  } else { els.forEach(el => el.classList.add('in')); }
 </script>
 </body>
 </html>
