@@ -89,6 +89,20 @@
   .tile .n { font-family:var(--display); font-weight:600; color:var(--accent); font-size:15px; }
   .tile h3 { font-size:22px; margin:10px 0 8px; }
   .tile p { margin:0; color:var(--muted); font-size:15.5px; }
+  .band .tile { background:#fff; }
+  .tile ul { margin:12px 0 0; padding:0; list-style:none; font-size:14.5px; color:var(--muted); }
+  .tile li { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-top:1px solid #e8e8ed; }
+  .tile li b { color:var(--ink); font-weight:500; }
+  .explain { max-width:880px; margin:64px auto 0; display:grid; grid-template-columns:1fr 1fr; gap:24px 48px; }
+  .explain h3 { font-size:22px; margin:0 0 10px; letter-spacing:-0.01em; }
+  .explain p { margin:0; color:#3a3a3c; font-size:16.5px; line-height:1.6; }
+  .sec-title { text-align:center; margin:88px auto 0; max-width:720px; }
+  .sec-title h3 { font-size:clamp(26px, 3vw, 34px); margin:8px 0 0; letter-spacing:-0.02em; }
+  .sec-title p { color:var(--muted); font-size:16px; margin:10px 0 0; }
+  .sec-title + .steps3 { margin-top:36px; }
+  .figwide { margin:40px auto 0; border-radius:28px; overflow:hidden; background:#fff; border:1px solid #ececf0; cursor:zoom-in; padding:18px; }
+  .figwide img { width:100%; display:block; }
+  .figcap { text-align:center; font-size:13.5px; color:var(--muted); margin-top:14px; max-width:820px; margin-left:auto; margin-right:auto; }
 
   .chapter-head { text-align:center; max-width:880px; margin:0 auto; }
   .chapter-head h2 { font-size:clamp(40px, 6vw, 72px); line-height:1.02; font-weight:700; letter-spacing:-0.035em; }
@@ -184,7 +198,8 @@
     section { padding:84px 0; }
     .hero { min-height:auto; padding:84px 0 96px; }
     .lead { font-size:18px; }
-    .stats, .steps3, .clusters, .docs { grid-template-columns:1fr; }
+    .stats, .steps3, .clusters, .docs, .explain { grid-template-columns:1fr; }
+    .figwide { padding:8px; border-radius:18px; overflow-x:auto; }
     .stats { gap:12px; }
     .stat { padding:22px; }
     .stat .v { font-size:38px; }
@@ -212,7 +227,6 @@
   <div class="wrap">
     <a class="brand" href="#top">Melih Özkalp</a>
     <div class="links">
-      <a href="#approach"><span class="en">Approach</span><span class="tr">Yaklaşım</span></a>
       <a href="#malatya">Malatya</a>
       <a href="#mersin">Mersin</a>
       <a href="#about"><span class="en">About</span><span class="tr">Hakkımda</span></a>
@@ -252,73 +266,87 @@
 
 <main>
 
-<section class="band" style="padding:96px 0">
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat rv"><div class="v"><span class="cnt" data-to="1">1</span><small>km</small></div><div class="l"><span class="en">WRF grid spacing over Malatya</span><span class="tr">Malatya için WRF grid aralığı</span></div></div>
-      <div class="stat rv d1"><div class="v"><span class="cnt" data-to="86">86</span><small><span class="en">yrs</span><span class="tr">yıl</span></small></div><div class="l"><span class="en">of ERA5 data analysed for Mersin, 1940–2025</span><span class="tr">Mersin için analiz edilen ERA5 verisi, 1940–2025</span></div></div>
-      <div class="stat rv d2"><div class="v"><span class="cnt" data-to="256">256</span></div><div class="l"><span class="en">sector–hazard pairs scored for risk</span><span class="tr">risk puanı verilen sektör–tehlike eşleşmesi</span></div></div>
-      <div class="stat rv d3"><div class="v"><span class="cnt" data-to="15">15</span></div><div class="l"><span class="en">adaptation actions proposed</span><span class="tr">önerilen uyum eylemi</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="approach">
-  <div class="wrap">
-    <p class="eyebrow rv"><span class="en">Approach</span><span class="tr">Yaklaşım</span></p>
-    <p class="bigtext rv d1"><span class="en">Every project starts with one practical question. <span class="g">Which dataset can be trusted? When and where is a hazard most likely? Which risks should a city address first?</span> The answer comes first, then the evidence.</span><span class="tr">Her proje tek bir pratik soruyla başlıyor. <span class="g">Hangi veriye güvenilebilir? Bir tehlike ne zaman ve nerede en olası? Bir şehir hangi risklere öncelik vermeli?</span> Önce cevap, sonra kanıt.</span></p>
-    <div class="steps3">
-      <div class="tile rv"><div class="n">01</div><h3><span class="en">Model</span><span class="tr">Modelle</span></h3><p><span class="en">Set up and run WRF at high resolution on the ITU supercomputer.</span><span class="tr">WRF'yi yüksek çözünürlükte, İTÜ süper bilgisayarında kur ve çalıştır.</span></p></div>
-      <div class="tile rv d1"><div class="n">02</div><h3><span class="en">Compare</span><span class="tr">Karşılaştır</span></h3><p><span class="en">Test the model against ERA5, ERA5-Land and AgERA5, and measure the difference.</span><span class="tr">Modeli ERA5, ERA5-Land ve AgERA5 ile karşılaştır, farkı ölç.</span></p></div>
-      <div class="tile rv d2"><div class="n">03</div><h3><span class="en">Decide</span><span class="tr">Karar ver</span></h3><p><span class="en">Turn the result into a recommendation, and state its limits.</span><span class="tr">Sonucu bir öneriye dönüştür ve sınırlarını açıkça yaz.</span></p></div>
-    </div>
-  </div>
-</section>
-
 <section id="malatya" class="band">
   <div class="wrap">
     <div class="chapter-head">
       <p class="eyebrow rv"><span class="en">Project 01 · BSc thesis, 2025</span><span class="tr">Proje 01 · Lisans bitirme projesi, 2025</span></p>
       <h2 class="rv d1"><span class="en">Late spring frost in Malatya</span><span class="tr">Malatya'da ilkbahar geç donları</span></h2>
-      <p class="q rv d2"><span class="en">Which dataset can be trusted to monitor it?</span><span class="tr">Takibi için hangi veriye güvenilebilir?</span></p>
-      <p class="meta rv d2"><span class="en">Frost during blossoming can destroy Malatya's apricot crop. The idea was supported by TARSİM, the Turkish agricultural insurance pool. Advisor: Prof. Dr. Mikdat Kadıoğlu.</span><span class="tr">Çiçeklenme dönemindeki don, Malatya'nın kayısı hasadını yok edebilir. Fikir TARSİM tarafından desteklendi. Danışman: Prof. Dr. Mikdat Kadıoğlu.</span></p>
+      <p class="q rv d2"><span class="en">When and where does frost hit, and which data should be used to track it?</span><span class="tr">Don ne zaman ve nerede görülüyor, hangi veriyle izlenmeli?</span></p>
+      <p class="meta rv d2"><span class="en">Advisor: Prof. Dr. Mikdat Kadıoğlu, Istanbul Technical University.</span><span class="tr">Danışman: Prof. Dr. Mikdat Kadıoğlu, İstanbul Teknik Üniversitesi.</span></p>
     </div>
+
+    <div class="explain">
+      <div class="rv">
+        <h3><span class="en">What is a late spring frost?</span><span class="tr">İlkbahar geç donu nedir?</span></h3>
+        <p><span class="en">Frost that arrives after the trees have woken up and started to blossom. On clear, calm nights the ground loses heat by radiation. Cold air then drains into valleys and basins and pools there. The lowest temperature comes just before sunrise.</span><span class="tr">Ağaçlar uyanıp çiçek açtıktan sonra gelen dondur. Açık ve rüzgârsız gecelerde yer, ışınımla ısı kaybeder. Soğuyan hava vadilere ve çanaklara akıp orada birikir. En düşük sıcaklık gün doğumundan hemen önce görülür.</span></p>
+      </div>
+      <div class="rv d1">
+        <h3><span class="en">Why it matters in Malatya</span><span class="tr">Malatya için neden önemli</span></h3>
+        <p><span class="en">Malatya is Türkiye's main apricot-growing province. Apricots blossom in March and April. A few hours below freezing in that window can wipe out much of a year's harvest. Because the terrain is complex, two nearby orchards can have very different nights.</span><span class="tr">Malatya, Türkiye'nin kayısı merkezi. Kayısı Mart–Nisan'da çiçek açar. Bu dönemde birkaç saatlik don, bir yılın hasadının büyük bölümünü yok edebilir. Arazi engebeli olduğu için birbirine yakın iki bahçe çok farklı bir gece geçirebilir.</span></p>
+      </div>
+    </div>
+
+    <div class="sec-title rv">
+      <p class="eyebrow"><span class="en">How the analysis was done</span><span class="tr">Analiz nasıl yapıldı</span></p>
+      <h3><span class="en">Three datasets, one frost scale, every hour</span><span class="tr">Üç veri seti, tek don ölçeği, her saat</span></h3>
+    </div>
+    <div class="steps3">
+      <div class="tile rv"><div class="n">01</div><h3><span class="en">Data</span><span class="tr">Veri</span></h3>
+        <p><span class="en">Two reanalysis products and one model run, compared on the same 1 km grid.</span><span class="tr">İki yeniden analiz ürünü ve bir model koşusu, aynı 1 km gridde karşılaştırıldı.</span></p>
+        <ul>
+          <li><b>ERA5-Land</b><span><span class="en">9 km, hourly</span><span class="tr">9 km, saatlik</span></span></li>
+          <li><b>AgERA5</b><span><span class="en">11 km, daily</span><span class="tr">11 km, günlük</span></span></li>
+          <li><b>WRF</b><span><span class="en">1 km, hourly</span><span class="tr">1 km, saatlik</span></span></li>
+        </ul></div>
+      <div class="tile rv d1"><div class="n">02</div><h3><span class="en">Frost classes</span><span class="tr">Don sınıfları</span></h3>
+        <p><span class="en">Each grid cell gets a class every hour from its 2 m temperature.</span><span class="tr">Her grid hücresi, 2 m sıcaklığına göre her saat bir sınıf alır.</span></p>
+        <ul>
+          <li><b><span class="en">Severe</span><span class="tr">Kuvvetli</span></b><span><span class="en">below −4.4 °C</span><span class="tr">−4,4 °C altı</span></span></li>
+          <li><b><span class="en">Moderate</span><span class="tr">Orta</span></b><span><span class="en">−4.4 to −2.2 °C</span><span class="tr">−4,4 ile −2,2 °C</span></span></li>
+          <li><b><span class="en">Light</span><span class="tr">Hafif</span></b><span><span class="en">−2.2 to 0 °C</span><span class="tr">−2,2 ile 0 °C</span></span></li>
+          <li><b><span class="en">Possible</span><span class="tr">Olası</span></b><span><span class="en">0 to 2 °C, calm and dry</span><span class="tr">0 ile 2 °C, durgun ve kuru</span></span></li>
+        </ul></div>
+      <div class="tile rv d2"><div class="n">03</div><h3><span class="en">Measures</span><span class="tr">Ölçütler</span></h3>
+        <p><span class="en">The classes were turned into three simple measures for March–April 2024.</span><span class="tr">Sınıflar, Mart–Nisan 2024 için üç basit ölçüte dönüştürüldü.</span></p>
+        <ul>
+          <li><b><span class="en">Frost area</span><span class="tr">Donlu alan</span></b><span><span class="en">% of grid, by day and hour</span><span class="tr">gün ve saate göre, %</span></span></li>
+          <li><b><span class="en">Frost nights</span><span class="tr">Donlu gece</span></b><span><span class="en">per grid cell</span><span class="tr">her grid hücresinde</span></span></li>
+          <li><b><span class="en">Four sites</span><span class="tr">Dört nokta</span></b><span><span class="en">at different altitudes</span><span class="tr">farklı rakımlarda</span></span></li>
+        </ul></div>
+    </div>
+    <p class="figcap rv"><span class="en">"Possible frost" also needs a dew point below 0 °C, wind below 2 m/s and soil temperature below 2 °C. WRF used nested 9–3–1 km domains with ERA5 boundary conditions, run on the ITU UHeM supercomputer. Processing in Python, NCL and CDO.</span><span class="tr">"Olası don" için ayrıca çiy noktası 0 °C'nin, rüzgâr 2 m/s'nin, toprak sıcaklığı 2 °C'nin altında olmalı. WRF, ERA5 sınır koşullarıyla iç içe 9–3–1 km alanlarda İTÜ UHeM süper bilgisayarında çalıştırıldı. İşleme Python, NCL ve CDO ile yapıldı.</span></p>
 
     <div class="answer rv">
       <p class="eyebrow"><span class="en">The answer</span><span class="tr">Cevap</span></p>
-      <p class="big"><span class="en">Use ERA5-Land to monitor frost across the region, and WRF at 1 km where terrain matters. Focus warnings on late March and early April, 05:00–07:00.</span><span class="tr">Bölge genelinde don takibi için ERA5-Land, topoğrafyanın belirleyici olduğu yerlerde 1 km WRF kullanılmalı. Uyarılar Mart sonu ve Nisan başına, 05:00–07:00 arasına odaklanmalı.</span></p>
+      <p class="big"><span class="en">Track frost across the region with ERA5-Land, and add WRF at 1 km where terrain matters. In 2024 almost all frost fell in March, and the frost area was largest between 05:00 and 07:00.</span><span class="tr">Bölge genelinde don ERA5-Land ile izlenmeli; arazinin belirleyici olduğu yerlerde 1 km WRF eklenmeli. 2024'te donların neredeyse tamamı Mart'ta görüldü; donlu alan 05:00–07:00 arasında en genişti.</span></p>
       <ul>
         <li><span class="en"><b>Why ERA5-Land:</b> hourly, 9 km, includes the dew point, wind and soil temperature that frost classification needs, and needs no model run.</span><span class="tr"><b>Neden ERA5-Land:</b> saatlik ve 9 km çözünürlüklü; don sınıflandırması için gereken çiy noktası, rüzgâr ve toprak sıcaklığını içeriyor ve model çalıştırma gerektirmiyor.</span></li>
+        <li><span class="en"><b>Why not AgERA5:</b> it gives only a daily minimum, so it cannot show the hour of frost.</span><span class="tr"><b>Neden AgERA5 değil:</b> yalnızca günlük minimum veriyor, donun saatini gösteremiyor.</span></li>
         <li><span class="en"><b>Why local, not provincial:</b> on the night of 11–12 March 2024 Hekimhan had severe frost while Yazıhan stayed almost frost-free.</span><span class="tr"><b>Neden il ortalaması değil, yerel ölçek:</b> 11–12 Mart 2024 gecesi Hekimhan'da kuvvetli don görülürken Yazıhan neredeyse donsuz kaldı.</span></li>
       </ul>
     </div>
 
-    <div class="zoom rv"><img src="img/m_3d.jpg" alt="WRF night-time minimum temperature on 3D terrain, Malatya"></div>
-    <p class="zoomcap"><span class="en">WRF night-time minimum 2 m temperature on the 3D terrain of Malatya, 13–14 April 2024.</span><span class="tr">Malatya'nın 3 boyutlu arazisi üzerinde WRF gece minimum 2 m sıcaklığı, 13–14 Nisan 2024.</span></p>
+    <div class="figwide rv"><img src="img/m_daily.jpg" alt="Share of the area with frost each night, March–April 2024, ERA5-Land and AgERA5"></div>
+    <p class="figcap"><span class="en">Share of Malatya with frost each night (18:00–06:00), by frost class, March–April 2024. Top: ERA5-Land, 33 frost days. Bottom: AgERA5, 28 frost days. A frost day means frost over more than 1 % of the area.</span><span class="tr">Malatya'da her gece (18:00–06:00) donlu alan oranı, don sınıfına göre, Mart–Nisan 2024. Üstte ERA5-Land, 33 donlu gün; altta AgERA5, 28 donlu gün. Donlu gün: alanın %1'inden fazlasında don.</span></p>
 
     <div class="story" data-story>
       <div class="steps">
         <div class="step" data-i="0">
           <div class="n">01</div>
-          <h3><span class="en">Three datasets, one grid</span><span class="tr">Üç veri seti, tek grid</span></h3>
-          <p><span class="en">WRF was run with nested 9, 3 and 1 km domains for 8–14 April 2024. ERA5-Land and AgERA5 were interpolated to the 1 km grid and compared at four sites at different altitudes.</span><span class="tr">WRF, 8–14 Nisan 2024 için iç içe 9, 3 ve 1 km domainlerle çalıştırıldı. ERA5-Land ve AgERA5, 1 km gride aktarılıp farklı rakımlardaki dört noktada karşılaştırıldı.</span></p>
-          <div class="kv">
-            <div><span>WRF</span><span><span class="en">1 km, hourly</span><span class="tr">1 km, saatlik</span></span></div>
-            <div><span>ERA5-Land</span><span><span class="en">9 km, hourly</span><span class="tr">9 km, saatlik</span></span></div>
-            <div><span>AgERA5</span><span><span class="en">11 km, daily</span><span class="tr">11 km, günlük</span></span></div>
-          </div>
+          <h3><span class="en">Terrain drives the difference</span><span class="tr">Farkı arazi belirliyor</span></h3>
+          <p><span class="en">On the night of 13–14 April 2024, WRF and ERA5-Land differed by up to 8 °C in places. The difference follows ridges and valleys: WRF is colder on high ground and warmer in low areas, because its 1 km grid resolves the terrain that a 9 km grid smooths out.</span><span class="tr">13–14 Nisan 2024 gecesi WRF ile ERA5-Land arasındaki fark yer yer 8 °C'ye ulaştı. Fark sırt ve vadileri izliyor: WRF yüksek yerlerde daha soğuk, alçak yerlerde daha sıcak. Çünkü 1 km grid, 9 km gridin düzleştirdiği araziyi ayırt edebiliyor.</span></p>
           <figure class="inline-fig"><img src="img/m_bias.jpg" alt="" loading="lazy"><figcaption></figcaption></figure>
         </div>
         <div class="step" data-i="1">
           <div class="n">02</div>
-          <h3><span class="en">Up to ±8 °C apart locally</span><span class="tr">Yerelde ±8 °C'ye varan fark</span></h3>
-          <p><span class="en">The difference between WRF and ERA5-Land follows ridges and valleys: WRF is colder at high sites and warmer at low sites. At the four sites, the three datasets agree within ±2 °C at night.</span><span class="tr">WRF ile ERA5-Land arasındaki fark sırt ve vadileri izliyor: WRF yüksek noktalarda daha soğuk, alçak noktalarda daha sıcak. Dört noktada üç veri seti gece ±2 °C içinde uyumlu.</span></p>
+          <h3><span class="en">Close on average, apart in detail</span><span class="tr">Ortalamada yakın, ayrıntıda farklı</span></h3>
+          <p><span class="en">At the four sites, the night-time mean of WRF stayed within about 2 °C of ERA5-Land over 8–14 April. The hourly curves show the same daily cycle, with the largest gaps at night.</span><span class="tr">Dört noktada, 8–14 Nisan boyunca WRF'nin gece ortalaması ERA5-Land'den en fazla yaklaşık 2 °C ayrıldı. Saatlik eğriler aynı günlük döngüyü izliyor; en büyük farklar gece.</span></p>
           <figure class="inline-fig"><img src="img/m_ts.jpg" alt="" loading="lazy"><figcaption></figcaption></figure>
         </div>
         <div class="step" data-i="2">
           <div class="n">03</div>
-          <h3><span class="en">When: 05:00–07:00</span><span class="tr">Ne zaman: 05:00–07:00</span></h3>
-          <p><span class="en">In March–April 2024 frost occurred somewhere in the region on 33 days. At its peak, in late March and early April, about 90 % of the area had frost. The frost area is largest just before sunrise.</span><span class="tr">Mart–Nisan 2024'te bölgede 33 gün don görüldü. Mart sonu ve Nisan başındaki zirvede alanın yaklaşık %90'ında don vardı. Donlu alan en geniş hâline gün doğumundan hemen önce ulaşıyor.</span></p>
+          <h3><span class="en">When: March, 05:00–07:00</span><span class="tr">Ne zaman: Mart, 05:00–07:00</span></h3>
+          <p><span class="en">In 2024 ERA5-Land shows frost on 33 days, almost all in March. On the worst nights, around 13 and 26 March, about 90 % of the area had frost. Across the season the frost area is largest between 05:00 and 07:00, just before sunrise.</span><span class="tr">2024'te ERA5-Land 33 donlu gün gösteriyor; neredeyse tamamı Mart'ta. En kötü gecelerde, 13 ve 26 Mart civarında, alanın yaklaşık %90'ı dondu. Sezon boyunca donlu alan 05:00–07:00 arasında, gün doğumundan hemen önce en geniş.</span></p>
           <figure class="inline-fig"><img src="img/m_hours.jpg" alt="" loading="lazy"><figcaption></figcaption></figure>
         </div>
         <div class="step" data-i="3">
@@ -347,13 +375,13 @@
     </div>
 
     <div class="stats" style="margin-top:72px">
-      <div class="stat rv"><div class="v">±<span class="cnt" data-to="8">8</span><small>°C</small></div><div class="l"><span class="en">largest local difference, WRF vs ERA5-Land</span><span class="tr">WRF ile ERA5-Land arasındaki en büyük yerel fark</span></div></div>
+      <div class="stat rv"><div class="v"><span class="cnt" data-to="8">8</span><small>°C</small></div><div class="l"><span class="en">largest local difference, WRF vs ERA5-Land</span><span class="tr">WRF ile ERA5-Land arasındaki en büyük yerel fark</span></div></div>
       <div class="stat rv d1"><div class="v"><span class="tr">%</span><span class="cnt" data-to="90">90</span><small class="en">%</small></div><div class="l"><span class="en">of the area with frost at the peak</span><span class="tr">zirvede donlu alan oranı</span></div></div>
       <div class="stat rv d2"><div class="v"><span class="cnt" data-to="33">33</span></div><div class="l"><span class="en">days with frost in March–April 2024</span><span class="tr">Mart–Nisan 2024'te donlu gün</span></div></div>
       <div class="stat rv d3"><div class="v"><span class="cnt" data-to="25">25</span>+</div><div class="l"><span class="en">frost nights in cold-air basins</span><span class="tr">soğuk hava çanaklarında donlu gece</span></div></div>
     </div>
 
-    <p class="limits rv"><b><span class="en">Limitations.</span><span class="tr">Sınırlamalar.</span></b> <span class="en">The WRF run covers one week, and the datasets were compared with each other. Validation against station observations is the next step.</span><span class="tr">WRF çalıştırması bir haftayı kapsıyor ve veri setleri birbiriyle karşılaştırıldı. İstasyon gözlemleriyle doğrulama bir sonraki adım.</span></p>
+    <p class="limits rv"><b><span class="en">Limitations.</span><span class="tr">Sınırlamalar.</span></b> <span class="en">The study covers one season (2024), the WRF run covers one week, and the datasets were compared with each other. Validation against MGM station observations is the next step.</span><span class="tr">Çalışma tek bir sezonu (2024), WRF çalıştırması tek bir haftayı kapsıyor ve veri setleri birbiriyle karşılaştırıldı. MGM istasyon gözlemleriyle doğrulama bir sonraki adım.</span></p>
   </div>
 </section>
 
@@ -362,18 +390,48 @@
     <div class="chapter-head">
       <p class="eyebrow rv"><span class="en">Project 02 · MSc course project, 2025–26</span><span class="tr">Proje 02 · Yüksek lisans ders projesi, 2025–26</span></p>
       <h2 class="rv d1"><span class="en">Climate risk in Mersin</span><span class="tr">Mersin'de iklim riski</span></h2>
-      <p class="q rv d2"><span class="en">Which risks should the city's climate action plan address first?</span><span class="tr">Şehrin iklim eylem planı hangi risklere öncelik vermeli?</span></p>
-      <p class="meta rv d2"><span class="en">Climate Law No. 7442 (2024) requires every province to prepare a Local Climate Change Action Plan. Mersin has about 321 km of coast, a major port and the Çukurova plain.</span><span class="tr">7442 sayılı İklim Kanunu (2024), her ilin bir Yerel İklim Değişikliği Eylem Planı hazırlamasını zorunlu kılıyor. Mersin'in yaklaşık 321 km kıyısı, büyük bir limanı ve Çukurova ovası var.</span></p>
+      <p class="q rv d2"><span class="en">Which risks should Mersin's local climate action plan address first?</span><span class="tr">Mersin'in yerel iklim eylem planı hangi risklere öncelik vermeli?</span></p>
+      <p class="meta rv d2"><span class="en">MTO575 Climate Risk Management, Istanbul Technical University.</span><span class="tr">MTO575 İklim Risk Yönetimi dersi, İstanbul Teknik Üniversitesi.</span></p>
+    </div>
+
+    <div class="sec-title rv">
+      <p class="eyebrow"><span class="en">Context</span><span class="tr">Bağlam</span></p>
+      <h3><span class="en">Why a local climate action plan matters</span><span class="tr">YİDEP neden önemli</span></h3>
+      <p><span class="en">The Local Climate Change Action Plan (YİDEP) is where national climate targets become concrete projects in a province.</span><span class="tr">Yerel İklim Değişikliği Eylem Planı (YİDEP), ulusal iklim hedeflerinin bir ilde somut projelere dönüştüğü belge.</span></p>
+    </div>
+    <div class="steps3">
+      <div class="tile rv"><div class="n">01</div><h3><span class="en">Required by law</span><span class="tr">Yasal zorunluluk</span></h3><p><span class="en">Climate Law No. 7552 (2025) requires a plan for every province, prepared by a provincial coordination board chaired by the governor. Plans are due by the end of 2027.</span><span class="tr">7552 sayılı İklim Kanunu (2025), her il için bir plan hazırlanmasını zorunlu kılıyor. Planı vali başkanlığındaki İl İklim Değişikliği Koordinasyon Kurulu hazırlıyor; son tarih 2027 sonu.</span></p></div>
+      <div class="tile rv d1"><div class="n">02</div><h3><span class="en">Built on risk</span><span class="tr">Risk temelli</span></h3><p><span class="en">The plan starts from a risk assessment: which hazards hit which sectors, and how hard. This project prepares that evidence base for Mersin.</span><span class="tr">Plan bir risk değerlendirmesiyle başlıyor: hangi tehlike hangi sektörü, ne kadar etkiliyor. Bu proje, Mersin için o bilimsel temeli hazırlıyor.</span></p></div>
+      <div class="tile rv d2"><div class="n">03</div><h3><span class="en">Opens funding</span><span class="tr">Finansmana kapı</span></h3><p><span class="en">A plan with clear risks and measurable targets links the province to the 2053 net-zero goal and to climate funds such as GCF and EBRD.</span><span class="tr">Riskleri net, hedefleri ölçülebilir bir plan, ili 2053 net sıfır hedefine ve GCF, EBRD gibi iklim fonlarına bağlıyor.</span></p></div>
+    </div>
+
+    <div class="explain">
+      <div class="rv">
+        <h3><span class="en">Why Mersin is exposed</span><span class="tr">Mersin neden hassas</span></h3>
+        <p><span class="en">About 2 million people live on a 321 km Mediterranean coast backed by the Taurus Mountains. The Tarsus plain, the western end of Çukurova, is among Türkiye's most productive farmland, and the port is one of the country's largest.</span><span class="tr">Yaklaşık 2 milyon kişi, arkasında Toros Dağları olan 321 km'lik bir Akdeniz kıyısında yaşıyor. Çukurova'nın batı ucu olan Tarsus ovası Türkiye'nin en verimli tarım alanlarından biri; liman ise ülkenin en büyüklerinden.</span></p>
+      </div>
+      <div class="rv d1">
+        <h3><span class="en">A dry summer already</span><span class="tr">Yaz zaten kurak</span></h3>
+        <p><span class="en">Mersin has a hot, dry-summer Mediterranean climate (Köppen Csa). Only about 71 mm of rain falls from June to September, so farming depends on irrigation. Hotter summers hit water, food and health at the same time.</span><span class="tr">Mersin'de sıcak ve kurak yazlı Akdeniz iklimi (Köppen Csa) görülüyor. Haziran–Eylül arasında yalnızca yaklaşık 71 mm yağış düşüyor; tarım sulamaya bağlı. Daha sıcak yazlar su, gıda ve sağlığı aynı anda vuruyor.</span></p>
+      </div>
     </div>
 
     <div class="answer rv">
       <p class="eyebrow"><span class="en">The answer</span><span class="tr">Cevap</span></p>
-      <p class="big"><span class="en">Plan for SSP2-4.5 and SSP5-8.5, and start with four risk clusters: drought and water scarcity, heatwaves, sea-level rise and flash floods, and wildfire.</span><span class="tr">Plan SSP2-4.5 ve SSP5-8.5 senaryolarına göre yapılmalı ve dört risk kümesiyle başlamalı: kuraklık ve su kıtlığı, sıcak hava dalgaları, deniz seviyesi yükselmesi ve ani sel, orman yangını.</span></p>
+      <p class="big"><span class="en">Start with four risk clusters: drought and water scarcity; heatwaves; sea-level rise and floods; and wildfire. Use SSP2-4.5 as the main scenario and SSP5-8.5 as a stress test.</span><span class="tr">Plan dört risk kümesiyle başlamalı: kuraklık ve su kıtlığı; sıcak hava dalgaları; deniz seviyesi yükselmesi ve sel; orman yangını. Ana senaryo SSP2-4.5, en kötü durum testi SSP5-8.5 olmalı.</span></p>
       <ul>
-        <li><span class="en"><b>Why the high scenarios:</b> precautionary principle. Measures should still work in the worst case.</span><span class="tr"><b>Neden yüksek senaryolar:</b> ihtiyat ilkesi. Önlemler en kötü durumda da işe yaramalı.</span></li>
+        <li><span class="en"><b>Why two scenarios:</b> precautionary principle. Measures should still work in the worst case.</span><span class="tr"><b>Neden iki senaryo:</b> ihtiyat ilkesi. Önlemler en kötü durumda da işe yaramalı.</span></li>
         <li><span class="en"><b>Where the plan adds most:</b> drought, sea-level rise and heatwaves are poorly covered in existing disaster plans.</span><span class="tr"><b>Planın en çok katkı sağlayacağı yer:</b> kuraklık, deniz seviyesi yükselmesi ve sıcak hava dalgaları mevcut afet planlarında zayıf kalıyor.</span></li>
       </ul>
     </div>
+
+    <div class="sec-title rv">
+      <p class="eyebrow"><span class="en">The core of the project</span><span class="tr">Projenin özü</span></p>
+      <h3><span class="en">16 sectors × 16 hazards</span><span class="tr">16 sektör × 16 tehlike</span></h3>
+      <p><span class="en">Each pair was scored for likelihood, exposure, sensitivity and adaptive capacity, then combined into one risk level from 1 to 5.</span><span class="tr">Her eşleşme olasılık, maruziyet, duyarlılık ve uyum kapasitesi için puanlandı, sonra 1–5 arası tek bir risk düzeyine birleştirildi.</span></p>
+    </div>
+    <div class="figwide rv"><img class="en" src="img/k_matrix_en.png" alt="Mersin composite risk matrix, 16 sectors by 16 hazards"><img class="tr" src="img/k_matrix_tr.png" alt="Mersin bileşik risk matrisi, 16 sektör × 16 tehlike"></div>
+    <p class="figcap"><span class="en">The darkest cells (level 5) come first: drought and water scarcity for water and food supply, heatwaves for public health and social services, and wildfire for biodiversity. Scores are an expert-judgement baseline (EBRD GCAP method).</span><span class="tr">En koyu hücreler (düzey 5) önceliklidir: su temini ve gıda arzında kuraklık ve su kıtlığı; halk sağlığı ve sosyal yardımda sıcak hava dalgası; biyoçeşitlilikte orman yangını. Puanlar uzman görüşüne dayalı başlangıç değerleridir (EBRD GCAP yöntemi).</span></p>
 
     <div class="story" data-story>
       <div class="steps">
@@ -391,14 +449,14 @@
         </div>
         <div class="step" data-i="2">
           <div class="n">03</div>
-          <h3><span class="en">Drier, even without less rain</span><span class="tr">Yağış azalmasa da daha kurak</span></h3>
-          <p><span class="en">SPEI falls to −2.5 to −3.0 by 2100 under the high scenarios. Higher temperatures raise evaporative demand, so drought grows even though rainfall has not changed. An index based on rainfall alone, such as SPI, would miss this.</span><span class="tr">Yüksek senaryolarda SPEI 2100'e kadar −2,5 ile −3,0'a düşüyor. Artan sıcaklık buharlaşma talebini yükselttiği için yağış değişmese de kuraklık artıyor. SPI gibi yalnızca yağışa dayanan bir indis bunu kaçırır.</span></p>
+          <h3><span class="en">Heat makes drought worse</span><span class="tr">Sıcaklık kuraklığı derinleştiriyor</span></h3>
+          <p><span class="en">Under SSP3-7.0 and SSP5-8.5, SPEI falls to −2.5 to −3.0 by the end of the century, relative to 1995–2014. That is extreme-drought territory. SPEI counts evaporation as well as rain, so it captures the extra drying that heat causes. An index based on rain alone, such as SPI, would miss it.</span><span class="tr">SSP3-7.0 ve SSP5-8.5'te SPEI, yüzyıl sonunda 1995–2014'e göre −2,5 ile −3,0'a iniyor. Bu, aşırı kuraklık düzeyi. SPEI yağışın yanında buharlaşmayı da hesaba kattığı için sıcaklığın getirdiği ek kurumayı yakalıyor. Yalnızca yağışa bakan SPI bunu kaçırır.</span></p>
           <figure class="inline-fig"><img src="img/k_spei.jpg" alt="" loading="lazy"><figcaption></figcaption></figure>
         </div>
         <div class="step" data-i="3">
           <div class="n">04</div>
           <h3><span class="en">9 of 256 pairs at the highest risk</span><span class="tr">256 eşleşmeden 9'u en yüksek riskte</span></h3>
-          <p><span class="en">16 sectors were scored against 16 hazards: risk = likelihood × [(exposure × sensitivity) − adaptive capacity] (EBRD GCAP, IPCC AR6). The very high cells include water and food supply under drought, and public health under heatwaves.</span><span class="tr">16 sektör 16 tehlikeye karşı puanlandı: risk = olasılık × [(maruziyet × duyarlılık) − uyum kapasitesi] (EBRD GCAP, IPCC AR6). Çok yüksek riskli hücreler arasında kuraklıkta su ve gıda arzı, sıcak hava dalgasında halk sağlığı var.</span></p>
+          <p><span class="en">16 sectors were scored against 16 hazards: risk = likelihood × [(exposure × sensitivity) − adaptive capacity], following the EBRD GCAP method. The very high cells include water and food supply under drought, and public health under heatwaves.</span><span class="tr">16 sektör 16 tehlikeye karşı puanlandı: risk = olasılık × [(maruziyet × duyarlılık) − uyum kapasitesi], EBRD GCAP yöntemiyle. Çok yüksek riskli hücreler arasında kuraklıkta su ve gıda arzı, sıcak hava dalgasında halk sağlığı var.</span></p>
           <figure class="inline-fig"><img src="img/k_riskdist.jpg" alt="" loading="lazy"><figcaption></figcaption></figure>
         </div>
       </div>
@@ -545,8 +603,9 @@
 
   const lb = document.getElementById('lb');
   if (lb.showModal) {
-    document.querySelectorAll('.figstack figure, .inline-fig, .zoom').forEach(f => f.addEventListener('click', () => {
-      const img = f.querySelector('img'); lb.querySelector('img').src = img.src;
+    document.querySelectorAll('.figstack figure, .inline-fig, .zoom, .figwide').forEach(f => f.addEventListener('click', () => {
+      const imgs = [...f.querySelectorAll('img')], img = imgs.find(i => i.offsetParent !== null) || imgs[0];
+      lb.querySelector('img').src = img.src;
       const cap = f.querySelector('figcaption') || f.nextElementSibling;
       lb.querySelector('p').innerHTML = cap ? cap.innerHTML : ''; lb.showModal(); }));
     lb.addEventListener('click', () => lb.close());
